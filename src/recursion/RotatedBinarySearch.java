@@ -9,7 +9,7 @@ public class RotatedBinarySearch {
         if(start > end){return -1;}
         int mid = start + (end-start)/2;
         if(arr[mid] == key){return mid;}
-        if(arr[start] <= arr[mid]) {
+        else if(arr[start] <= arr[mid]) {
             if (arr[start] <= key && key <= arr[mid]) {
                 return rotatedBinarySearch(arr, key, start, mid - 1);
             }else{
