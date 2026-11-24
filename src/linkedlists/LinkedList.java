@@ -1,6 +1,6 @@
 package linkedlists;
 
-public class LinkedList {
+public class LinkedList<I extends Number> {
     public static void main(String[] args) {
         Node one = new Node(1);
         Node two = new Node(2);

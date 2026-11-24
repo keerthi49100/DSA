@@ -128,4 +128,14 @@ public class BinarySearchTree {
         }
         return ceil;
     }
+
+    public TreeNode lca(TreeNode root, TreeNode n1, TreeNode n2){
+        if(null == root){return null;}
+        if(root.data > n1.data && root.data > n2.data){
+            return lca(root.left,n1,n2);
+        }else if(root.data < n1.data && root.data < n2.data){
+            return lca(root.right,n1,n2);
+        }
+        return root;
+    }
 }
