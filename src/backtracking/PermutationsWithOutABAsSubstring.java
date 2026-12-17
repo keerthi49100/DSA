@@ -1,11 +1,42 @@
 package backtracking;
 
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 public class PermutationsWithOutABAsSubstring {
     public static void main(String[] args) {
-        permutations("ABC".toCharArray(),0,2);
+        permutations("M".toCharArray(),0,0);
         System.out.println();
-        backtrackPermutations("ABC".toCharArray(),0,2);
+        //backtrackPermutations("ABC".toCharArray(),0,2);
+        System.out.println(findPermutation("M"));
+    }
+    static ArrayList<String> findPermutation(String s) {
+        // Code here
+        //System.out.println(s.length()-1);
+        s = s.trim();
+        Set<String> resultSet = new HashSet<>();
+        char[] arr = s.toCharArray();
+        //Arrays.sort(arr);
+        //System.out.println(Arrays.toString(arr));
+        permutation(arr,resultSet,0,s.length()-1);
+        ArrayList<String> result = new ArrayList<>(resultSet);
+        return result;
+    }
+
+    static void permutation(char[] arr, Set<String> result, int left, int right){
+        //System.out.println(arr+"-"+left+"-"+right);
+        if(left == right){
+            result.add(new String(arr));
+            return;
+        }
+        for(int i = left; i <= right; i++){
+            swap(arr,left,i);
+            permutation(arr,result,left+1,right);
+            swap(arr,left,i);
+        }
     }
     static boolean isSafe(char[] arr, int l, int i, int r){
         if(l != 0 && arr[l-1] == 'A' && arr[i] == 'B'){return false;}
